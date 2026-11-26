@@ -88,7 +88,8 @@ public class SaveState implements Serializable {
 
                 in.close();
                 fileInputStream.close();
-                System.out.println("Wrong Difficulty...");
+
+                System.out.println("Wrong difficulty");
                 return;
             }
 
