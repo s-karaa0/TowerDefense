@@ -6,6 +6,8 @@
     import javafx.scene.Parent;
     import javafx.scene.Scene;
     import javafx.scene.image.Image;
+    import javafx.scene.input.KeyCode;
+    import javafx.scene.input.KeyEvent;
     import javafx.scene.layout.*;
     import javafx.stage.Modality;
     import javafx.stage.Screen;
@@ -27,7 +29,8 @@
         private static GameController gameController;
         private String difficulty = "easy";
         private boolean conclusion;
-    
+
+        private static final int[] STEPS = {1, 2, 4};
         public enum SceneState {
             start,
             game,
@@ -48,6 +51,16 @@
 
             Screen screen = Screen.getPrimary();
             Rectangle2D bounds = screen.getVisualBounds();
+
+            primaryStage.sceneProperty().addListener((obs, old, newScene) -> {
+                if (newScene != null) {
+                    newScene.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
+                        if (event.getCode() == KeyCode.DELETE) {
+                            System.exit(0);
+                        }
+                    });
+                }
+            });
     
             System.out.println("-----------------");
             switchScene("/start-game-view.fxml", "start");
@@ -75,6 +88,13 @@
                         settingsStage.setScene(settingsScene);
                         SettingsController settingsController = fxmlLoader.getController();
                         settingsController.setApplication(this);
+
+                        settingsScene.setOnKeyPressed(event -> {
+                            if (event.getCode() == javafx.scene.input.KeyCode.ESCAPE) {
+                                settingsStage.close();
+                                resumeGame();
+                            }
+                        });
     
                         settingsStage.setTitle("Settings");
                         settingsStage.initStyle(StageStyle.UNDECORATED);
@@ -95,6 +115,16 @@
                         stage.setScene(scene);
                         stage.centerOnScreen();
                         isRunning = false;
+
+                        scene.setOnKeyPressed(event -> {
+                            if (event.getCode() == javafx.scene.input.KeyCode.ESCAPE) {
+                                try {
+                                    switchScene("/settings-view.fxml", "settings"); // Make sure your path matches your FXML file name
+                                } catch (IOException e) {
+                                    e.printStackTrace();
+                                }
+                            }
+                        });
     
                         currentState = SceneState.start;
                         MusicManager.playQueue(new ArrayList<>(List.of(
@@ -114,6 +144,7 @@
     
                             Image bgImage = null;
                             Image sideImage = null;
+
 
     
                             // why not difficulty.equals()? because if null throws nullpointerexception
@@ -158,9 +189,33 @@
                             stage.setScene(scene);
                             stage.setTitle("Tower Defense Game");
                             controller.startLoop();
-    
+
+                            scene.setOnKeyPressed(event -> {
+                                if (event.getCode() == javafx.scene.input.KeyCode.ESCAPE) {
+                                    try {
+                                        stopGame();
+                                        switchScene("/settings-view.fxml", "settings"); // Adjust path if needed
+                                    } catch (IOException e) {
+                                        e.printStackTrace();
+                                    }
+                                }
+                                
+                            });
+
+                            scene.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
+                                if (event.getCode() == KeyCode.RIGHT) {
+                                    changeSpeed(+1);
+                                    event.consume();
+                                } else if (event.getCode() == KeyCode.LEFT) {
+                                    changeSpeed(-1);
+                                    event.consume();
+                                }
+                            });
+
                             setGameController(controller);
                         }
+
+
     
                         currentState = SceneState.game;
                         break;
@@ -215,6 +270,25 @@
         public void restartGame() {
             gameController.restartLoop();
         }
+
+
+
+
+        public void changeSpeed(int direction) {
+            double current = gameController.loop.getSpeed();
+
+            int index = 0;
+            for (int i = 0; i < STEPS.length; i++) {
+                if (STEPS[i] <= current) index = i;
+            }
+
+            index = Math.max(0, Math.min(STEPS.length - 1, index + direction));
+            gameController.loop.setSpeed(STEPS[index]);
+        }
+
+        public double getGameSpeed(){
+            return gameController.loop.getSpeed();
+        }
     
         public void resumeGame() {
             if (gameController != null) {
@@ -240,5 +314,4 @@
         public boolean getConclusion() {
             return conclusion;
         }
-    
     }
