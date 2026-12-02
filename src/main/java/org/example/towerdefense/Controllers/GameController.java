@@ -620,6 +620,7 @@ public class GameController {
                 gameWorld.getChildren().remove(view);
 
                 if (e.getHealth() <= 0) {
+                    SoundManager.play("death", 0.8, 0.1, 40);
                     spawnStainAt(
                             b.getMinX() + b.getWidth() / 2.0,
                             b.getMinY() + b.getHeight() / 2.0,
@@ -652,10 +653,12 @@ public class GameController {
         endOfGame = true;
         gameApp.setConclusion(conclusion);
         stopLoop();
+        SoundManager.play(conclusion ? "win" : "lose");
         gameApp.switchScene("/conclusion-view.fxml", "conclusion");
     }
 
     private void showNoMoney() {
+        SoundManager.play("error");
         Alert alert = new Alert(Alert.AlertType.WARNING);
         alert.setTitle("Cannot build tower");
         alert.setHeaderText(null);
@@ -784,6 +787,7 @@ public class GameController {
             }
             tower.upgradeDamage();
             tower.raiseDamageCost();
+            SoundManager.play("upgrade");
             upgradeHBox.setVisible(false);
         });
 
@@ -794,6 +798,7 @@ public class GameController {
             ;
             tower.upgradeSpeed();
             tower.raiseSpeedCost();
+            SoundManager.play("upgrade");
             upgradeHBox.setVisible(false);
         });
 
@@ -804,6 +809,7 @@ public class GameController {
             tower.upgradeRange();
             tower.getRangeCircle().setRadius(tower.getRangeCircle().getRadius() + 10);
             tower.raiseRangeCost();
+            SoundManager.play("upgrade");
             upgradeHBox.setVisible(false);
         });
 
@@ -907,6 +913,7 @@ public class GameController {
         towerChoice.hide();
 
         System.out.println("Tower gebaut: " + selected);
+        SoundManager.play("build");
         return true;
     }
 

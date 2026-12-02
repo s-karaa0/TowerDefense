@@ -14,7 +14,7 @@
                 <Label styleClass="settings-title" text="EINSTELLUNGEN" />
                 <Label styleClass="game-subtitle" text="Wähle die Haltung deiner Barden und Trommler" />
                 <Label styleClass="ornament" text="✦   ━━━━━━━━━   ✦" />
-                <VBox alignment="CENTER_LEFT" maxWidth="520.0" spacing="18.0" styleClass="settings-card">
+                <VBox alignment="CENTER_LEFT" maxWidth="640.0" spacing="18.0" styleClass="settings-card">
                     <children>
                         <Label styleClass="settings-section-title" text="AUDIO" />
                         <HBox alignment="CENTER_LEFT" spacing="18.0" styleClass="settings-row">
@@ -25,6 +25,7 @@
                                         <Label fx:id="currentTrackLabel" styleClass="settings-description" text="Die Barden spielen: Keine Musik" />
                                     </children>
                                 </VBox>
+                                <Button fx:id="effectsButton" mnemonicParsing="false" onAction="#onEffectsButtonClicked" styleClass="settings-toggle" text="EFFEKTE: AN" />
                                 <Button fx:id="musicButton" mnemonicParsing="false" onAction="#onMusicButtonClicked" styleClass="settings-toggle" text="MUSIK: AN" />
                             </children>
                         </HBox>

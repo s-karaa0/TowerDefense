@@ -1,10 +1,14 @@
 package org.example.towerdefense.Wave;
 
+import javafx.animation.PauseTransition;
 import javafx.geometry.Point2D;
+import javafx.scene.effect.ColorAdjust;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
+import javafx.util.Duration;
 import org.example.towerdefense.Path.GamePath;
+import org.example.towerdefense.SoundManager;
 
 public class Enemy {
     private float health;
@@ -20,6 +24,7 @@ public class Enemy {
     private boolean finished = false;
     private ImageView view;
     private int enemyType;
+    private PauseTransition hitFlash;
 
     public boolean getFinished(){return finished;}
     public float getHealth() {
@@ -78,8 +83,27 @@ public class Enemy {
         health -= damage;
         if (health <= 0){
             lifeStatus = false;
+            return;
         }
+        playHitEffect();
+        SoundManager.play("hit", 0.4, 0.12, 60);
     }
+
+    private void playHitEffect() {
+        if (view == null) return;
+        view.setScaleX(0.88);
+        view.setScaleY(1.12);
+
+        if (hitFlash == null) {
+            hitFlash = new PauseTransition(Duration.millis(90));
+            hitFlash.setOnFinished(e -> {
+                view.setScaleX(1.0);
+                view.setScaleY(1.0);
+            });
+        }
+        hitFlash.playFromStart();
+    }
+
     public Enemy(float health, float speed, int moneyDropped,
                  float attackOutput, int id, int groupID,
                  int waveID) {
