@@ -43,7 +43,7 @@ public class Wave {
 
         switch (type) {
             case "NormalEnemy": //Stats for a normal enemy
-                this.health = 100;
+                this.health = 10;
                 this.speed = 65;
                 this.money = 10;
                 this.attack = 2;
@@ -52,7 +52,7 @@ public class Wave {
                         .toExternalForm());
                 break;
             case "FastEnemy":   //stats for a fast enemy
-                this.health = 100;
+                this.health = 20;
                 this.speed = 90;
                 this.attack = 3;
                 this.money = 15;
@@ -61,7 +61,7 @@ public class Wave {
                         .toExternalForm());
                 break;
             case "StrongEnemy": //stats for a strong enemy
-                this.health = 200;
+                this.health = 50;
                 this.speed = 65;
                 this.attack = 10;
                 this.money = 15;

@@ -1,5 +1,8 @@
 package org.example.towerdefense.Controllers;
 
+import com.google.gson.Gson;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import javafx.animation.PauseTransition;
 import javafx.application.Platform;
 import javafx.beans.value.ChangeListener;
@@ -36,6 +39,8 @@ import org.example.towerdefense.Wave.Enemy;
 import org.example.towerdefense.Wave.Wave;
 import org.example.towerdefense.Wave.WaveLoader;
 import org.example.towerdefense.Wave.WaveManager;
+
+import static org.example.towerdefense.Tower.Tower.loadTowerOptions;
 
 public class GameController {
     private final AnchorPane root = new AnchorPane();
@@ -183,12 +188,10 @@ public class GameController {
 
         // Spots where you can place Buildings
         buildSpots = BuildSpots.createBuildSpots(difficulty);
-        towerChoice.setItems(FXCollections.observableArrayList(
-                towerOption("Tower1", 100),
-                towerOption("Tower2", 150),
-                towerOption("Tower3", 200),
-                towerOption("Tower4", 300)
-        ));
+
+        // this part is for getting the info of the diffent towers from the .json
+        // tower list comes from towers_conf.json
+        towerChoice.setItems(FXCollections.observableArrayList(loadTowerOptions()));
 
         aimChoice.setItems(FXCollections.observableArrayList("erster", "letzter", "staerkster", "schnellster"));
         CustomMenuItem aimItem = new CustomMenuItem(aimChoice);
@@ -655,9 +658,7 @@ public class GameController {
         sideImageView.setFitHeight(height);
     }
 
-    private String towerOption(String name, int cost) {
-        return name + " (" + cost + ")";
-    }
+
 
     private String upgradeOption(String name, int cost) {
         return name + " (" + cost + ")";
