@@ -159,7 +159,6 @@ public class WaveManager {
                 }
             }
         }
-        System.out.println(groupEnemyCount);
         return  groupEnemyCount;
     }
 
@@ -172,7 +171,6 @@ public class WaveManager {
                 currentEnemyCount += wave.getSpawned();
             }
         }
-        System.out.println(currentEnemyCount);
         return currentEnemyCount;
     }
 

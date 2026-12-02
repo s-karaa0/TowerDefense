@@ -52,7 +52,7 @@ public class GameController {
     private final ImageView sideImageView = new ImageView();
     private GameApplication gameApp;
     private Game game;
-    private Gameloop loop;
+    public Gameloop loop;
     private WaveManager waveManager;
     private boolean guiSetup = false;
     private boolean endOfGame = false;
@@ -263,6 +263,11 @@ public class GameController {
             selectedTower.getAim(selected);
             System.out.println("Target: " + selected);
 
+            Platform.runLater(() -> {
+                aimMenu.hide();
+                aimChoice.getSelectionModel().clearSelection();   // so the same choice works again
+            });
+
         });
 
         // problems, problems, PROBLEMS EVERYWHERE.
@@ -315,6 +320,7 @@ public class GameController {
                 } else if (e.getButton() == MouseButton.SECONDARY) {
 
                     if (tower != null) {
+                        selectedTower = tower;
                         buildMenu.hide();
                         aimMenu.hide();
                         aimChoice.hide();
@@ -423,6 +429,7 @@ public class GameController {
         aimChoice.getStyleClass().add("tower-choice-box");
         towerChoice.getStyleClass().add("tower-choice-box");
         towerChoice.getStylesheets().add(getClass().getResource("/style/style.css").toExternalForm());
+        aimChoice.getStylesheets().add(getClass().getResource("/style/style.css").toExternalForm());
         normalSpeedButton.getStyleClass().add("speed-button");
         doubleSpeedButton.getStyleClass().add("speed-button");
         quadroupleSpeedButton.getStyleClass().add("speed-button");
@@ -708,6 +715,8 @@ public class GameController {
     public void resumeLoop() {
         loop.resume();
     }
+
+    public double gameSpeed(){return loop.getSpeed();}
 
     public void restartLoop() {
         loop.stop();

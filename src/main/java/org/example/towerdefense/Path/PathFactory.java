@@ -13,156 +13,145 @@ public class PathFactory {
 
             case "easy":
                 segments = List.of(
+                        // start run
                         new GamePath.BezierSegment(
-                                new Point2D(-30, 460),
-                                new Point2D(-30, 460),
-                                new Point2D(250, 460),
-                                new Point2D(250, 460)
+                                new Point2D(-30, 460), new Point2D(53, 460),
+                                new Point2D(137, 460), new Point2D(220, 460)
                         ),
+                        // corner right -> down
                         new GamePath.BezierSegment(
-                                new Point2D(250, 460),
-                                new Point2D(280, 460),
-                                new Point2D(280, 490),
-                                new Point2D(280, 520)
+                                new Point2D(220, 460), new Point2D(253, 460),
+                                new Point2D(280, 487), new Point2D(280, 520)
                         ),
-
-                        // runter
+                        // down
                         new GamePath.BezierSegment(
-                                new Point2D(280, 520),
-                                new Point2D(280, 520),
-                                new Point2D(280, 590),
-                                new Point2D(280, 590)
+                                new Point2D(280, 520), new Point2D(280, 547),
+                                new Point2D(280, 573), new Point2D(280, 600)
                         ),
-
-                        // Kurve 2 (runter -> rechts)
+                        // corner down -> right
                         new GamePath.BezierSegment(
-                                new Point2D(280, 590),
-                                new Point2D(280, 660),
-                                new Point2D(310, 660),
-                                new Point2D(340, 660)
+                                new Point2D(280, 600), new Point2D(280, 633),
+                                new Point2D(307, 660), new Point2D(340, 660)
                         ),
-
-                        // unten nach rechts
+                        // bottom run
                         new GamePath.BezierSegment(
-                                new Point2D(340, 660),
-                                new Point2D(340, 660),
-                                new Point2D(550, 660),
-                                new Point2D(550, 660)
+                                new Point2D(340, 660), new Point2D(400, 660),
+                                new Point2D(460, 660), new Point2D(520, 660)
                         ),
-
-                        // Kurve 3 (rechts -> hoch)
+                        // corner right -> up
                         new GamePath.BezierSegment(
-                                new Point2D(550, 660),
-                                new Point2D(580, 660),
-                                new Point2D(580, 630),
-                                new Point2D(580, 600)
+                                new Point2D(520, 660), new Point2D(553, 660),
+                                new Point2D(580, 633), new Point2D(580, 600)
                         ),
-
-                        // hoch
+                        // up
                         new GamePath.BezierSegment(
-                                new Point2D(580, 600),
-                                new Point2D(580, 600),
-                                new Point2D(580, 110),
-                                new Point2D(580, 110)
+                                new Point2D(580, 600), new Point2D(580, 447),
+                                new Point2D(580, 293), new Point2D(580, 140)
                         ),
-
-                        // Kurve 4 (hoch -> rechts)
+                        // corner up -> right
                         new GamePath.BezierSegment(
-                                new Point2D(580, 110),
-                                new Point2D(580, 80),
-                                new Point2D(710, 80),
-                                new Point2D(710, 80)
+                                new Point2D(580, 140), new Point2D(580, 107),
+                                new Point2D(607, 80), new Point2D(640, 80)
                         ),
-
+                        // top run
                         new GamePath.BezierSegment(
-                                new Point2D(710, 80),
-                                new Point2D(710, 80),
-                                new Point2D(790, 80),
-                                new Point2D(820, 80)
+                                new Point2D(640, 80), new Point2D(680, 80),
+                                new Point2D(720, 80), new Point2D(760, 80)
                         ),
-
+                        // corner right -> down
                         new GamePath.BezierSegment(
-                                new Point2D(820, 80),
-                                new Point2D(820, 120),
-                                new Point2D(820, 300),
-                                new Point2D(820, 360)
+                                new Point2D(760, 80), new Point2D(793, 80),
+                                new Point2D(820, 107), new Point2D(820, 140)
                         ),
-
-                        // oben raus
+                        // down
                         new GamePath.BezierSegment(
-                                new Point2D(820, 360),
-                                new Point2D(820, 360),
-                                new Point2D(900, 360),
-                                new Point2D(1000, 360)
+                                new Point2D(820, 140), new Point2D(820, 193),
+                                new Point2D(820, 247), new Point2D(820, 300)
+                        ),
+                        // corner down -> right
+                        new GamePath.BezierSegment(
+                                new Point2D(820, 300), new Point2D(820, 333),
+                                new Point2D(847, 360), new Point2D(880, 360)
+                        ),
+                        // exit
+                        new GamePath.BezierSegment(
+                                new Point2D(880, 360), new Point2D(920, 360),
+                                new Point2D(960, 360), new Point2D(1000, 360)
                         )
                 );
                 break;
 
             case "normal":
                 segments = List.of(
+                        // start run
                         new GamePath.BezierSegment(
-                                new Point2D(-70, 382), new Point2D(-70, 382),
-                                new Point2D(210, 382), new Point2D(210, 382)
+                                new Point2D(-70, 382), new Point2D(20, 382),
+                                new Point2D(110, 382), new Point2D(200, 382)
                         ),
-                        // corner up
+                        // corner up (radius 75)
                         new GamePath.BezierSegment(
-                                new Point2D(210, 382), new Point2D(273, 382),
-                                new Point2D(273, 382), new Point2D(273, 320)
+                                new Point2D(200, 382), new Point2D(241, 382),
+                                new Point2D(275, 348), new Point2D(275, 307)
                         ),
-                        // vertical up at x=273
+                        // vertical up at x=275
                         new GamePath.BezierSegment(
-                                new Point2D(273, 320), new Point2D(273, 320),
-                                new Point2D(273, 130), new Point2D(273, 130)
+                                new Point2D(275, 307), new Point2D(275, 269),
+                                new Point2D(275, 229), new Point2D(275, 196)
                         ),
-                        // top hump
+                        // hump: left -> top (center 376.5,196, r=101.5)
                         new GamePath.BezierSegment(
-                                new Point2D(273, 130), new Point2D(273, 47),
-                                new Point2D(483, 47), new Point2D(483, 130)
+                                new Point2D(275, 196), new Point2D(275, 140),
+                                new Point2D(320, 95), new Point2D(376, 95)
                         ),
-                        // vertical down at x=483
+                        // hump: top -> right
                         new GamePath.BezierSegment(
-                                new Point2D(483, 130), new Point2D(483, 130),
-                                new Point2D(483, 657), new Point2D(483, 657)
+                                new Point2D(376, 95), new Point2D(432, 95),
+                                new Point2D(478, 140), new Point2D(478, 196)
                         ),
-                        // bottom-left corner
+                        // vertical down at x=478
                         new GamePath.BezierSegment(
-                                new Point2D(483, 657), new Point2D(483, 697),
-                                new Point2D(483, 697), new Point2D(523, 697)
+                                new Point2D(478, 196), new Point2D(478, 337),
+                                new Point2D(478, 477), new Point2D(478, 618)
                         ),
-                        // bottom run at y=697
+                        // bottom-left corner (radius 50)
                         new GamePath.BezierSegment(
-                                new Point2D(523, 697), new Point2D(523, 697),
-                                new Point2D(810, 697), new Point2D(810, 697)
+                                new Point2D(478, 618), new Point2D(478, 646),
+                                new Point2D(500, 668), new Point2D(528, 668)
                         ),
-                        // bottom-right corner up to the loop
+                        // bottom run at y=668
                         new GamePath.BezierSegment(
-                                new Point2D(810, 697), new Point2D(903, 697),
-                                new Point2D(903, 697), new Point2D(903, 600)
+                                new Point2D(528, 668), new Point2D(622, 668),
+                                new Point2D(716, 668), new Point2D(810, 668)
+                        ),
+                        // bottom-right corner up (radius 50)
+                        new GamePath.BezierSegment(
+                                new Point2D(810, 668), new Point2D(838, 668),
+                                new Point2D(860, 646), new Point2D(860, 618)
                         ),
                         // up the right side of the loop
                         new GamePath.BezierSegment(
-                                new Point2D(903, 600), new Point2D(903, 600),
-                                new Point2D(903, 487), new Point2D(903, 487)
+                                new Point2D(860, 618), new Point2D(860, 571),
+                                new Point2D(860, 525), new Point2D(860, 478)
                         ),
-                        // loop: right -> top
+                        // loop: right -> top (center 764,478, r=96)
                         new GamePath.BezierSegment(
-                                new Point2D(903, 487), new Point2D(903, 429),
-                                new Point2D(856, 382), new Point2D(798, 382)
+                                new Point2D(860, 478), new Point2D(860, 425),
+                                new Point2D(817, 382), new Point2D(764, 382)
                         ),
                         // loop: top -> left
                         new GamePath.BezierSegment(
-                                new Point2D(798, 382), new Point2D(740, 382),
-                                new Point2D(693, 429), new Point2D(693, 487)
+                                new Point2D(764, 382), new Point2D(711, 382),
+                                new Point2D(668, 425), new Point2D(668, 478)
                         ),
                         // loop: left -> bottom
                         new GamePath.BezierSegment(
-                                new Point2D(693, 487), new Point2D(693, 545),
-                                new Point2D(740, 592), new Point2D(798, 592)
+                                new Point2D(668, 478), new Point2D(668, 531),
+                                new Point2D(711, 574), new Point2D(764, 574)
                         ),
-                        // exit to the right at y=592
+                        // exit to the right at y=574
                         new GamePath.BezierSegment(
-                                new Point2D(798, 592), new Point2D(798, 592),
-                                new Point2D(1060, 592), new Point2D(1060, 592)
+                                new Point2D(764, 574), new Point2D(863, 574),
+                                new Point2D(961, 574), new Point2D(1060, 574)
                         )
                 );
                 break;
