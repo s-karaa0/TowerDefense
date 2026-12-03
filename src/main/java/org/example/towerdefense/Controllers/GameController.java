@@ -50,6 +50,7 @@ import org.example.towerdefense.Wave.WaveManager;
 
 import static org.example.towerdefense.Tower.Tower.loadTowerOptions;
 
+
 public class GameController {
     private final AnchorPane root = new AnchorPane();
     private final Group gameWorld = new Group();

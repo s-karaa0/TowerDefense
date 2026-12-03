@@ -32,7 +32,7 @@
       "damage" : 70,
       "range" : 280,
       "cooldown" : 1.0,
-      "buildCost" : 800,
+      "buildCost" : 100,
       "upgradeCost" : 25,
       "aim" : "erster"
     }

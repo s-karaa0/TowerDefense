@@ -16,7 +16,7 @@ public class Game {
     private final GamePath path;
     private final List<Tower> towers = new ArrayList<>();
     private final List<Projectile> projectiles = new ArrayList<>();
-    private int hp = 20; // hp = health pOiNTS weil des so kheat
+    private int hp = 100; // hp = health pOiNTS weil des so kheat
     private int money = 500;
 
     public int getHp() {
@@ -82,9 +82,8 @@ public class Game {
             } else if (enemy.getFinished()) {
                 enemy.setLifeStatus(false);
                 enemy.getView().setVisible(false);
-                float damage = enemy.getAttackOutput();
-                hp = hp - Math.round(damage);
-
+                hp -= enemy.getAttackOutput();
+                iterator.remove();
             }
         }
 

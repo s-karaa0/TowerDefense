@@ -14,7 +14,7 @@ public class Enemy {
     private float health;
     private float speed;
     private int moneyDropped;
-    private float attackOutput;
+    private int attackOutput;
     private int id = 0;
     private int waveID;
     private int groupID;
@@ -105,7 +105,7 @@ public class Enemy {
     }
 
     public Enemy(float health, float speed, int moneyDropped,
-                 float attackOutput, int id, int groupID,
+                 int attackOutput, int id, int groupID,
                  int waveID) {
         this.health = health;
         this.speed = speed;
@@ -118,11 +118,11 @@ public class Enemy {
 
 
 
-    public float getAttackOutput() {
+    public int getAttackOutput() {
         return attackOutput;
     }
 
-    public void setAttackOutput(float attackOutput) {
+    public void setAttackOutput(int attackOutput) {
         this.attackOutput = attackOutput;
     }
 

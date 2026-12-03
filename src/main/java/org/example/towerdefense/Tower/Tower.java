@@ -69,7 +69,7 @@ public class Tower {
         }
     }
 
-    private static String towerOption(String name, int cost) {
+    public static String towerOption(String name, int cost) {
         return name + " (" + cost + ")";
     }
 
