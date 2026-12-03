@@ -17,7 +17,7 @@ public class Game {
     private final List<Tower> towers = new ArrayList<>();
     private final List<Projectile> projectiles = new ArrayList<>();
     private int hp = 100; // hp = health pOiNTS weil des so kheat
-    private int money = 500;
+    private int money = 400;
 
     public int getHp() {
         return hp;
