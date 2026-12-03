@@ -209,11 +209,7 @@ public class GameController {
 
         // Spots where you can place Buildings
         buildSpots = BuildSpots.createBuildSpots(difficulty);
-        List<String> towerOptions = new ArrayList<>();
-        for (int i = 0; i < SHOP_TOWERS.length; i++) {
-            towerChoice.setItems(FXCollections.observableArrayList(towerOptions));;
-        }
-        towerChoice.setItems(FXCollections.observableArrayList(towerOptions));
+        towerChoice.setItems(FXCollections.observableArrayList(loadTowerOptions()));
 
         aimChoice.setItems(FXCollections.observableArrayList("erster", "letzter", "staerkster", "schnellster"));
         CustomMenuItem aimItem = new CustomMenuItem(aimChoice);
