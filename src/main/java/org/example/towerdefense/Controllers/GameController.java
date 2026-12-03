@@ -36,6 +36,7 @@ import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
 import javafx.scene.text.TextAlignment;
+import javafx.stage.StageStyle;
 import javafx.util.Duration;
 import org.example.towerdefense.*;
 import org.example.towerdefense.Path.BuildSpots;
@@ -442,8 +443,8 @@ public class GameController {
         stopButton.getStyleClass().add("settings-game-button");
         aimChoice.getStyleClass().add("tower-choice-box");
         towerChoice.getStyleClass().add("tower-choice-box");
-        towerChoice.getStylesheets().add(getClass().getResource("/style/style.css").toExternalForm());
         aimChoice.getStylesheets().add(getClass().getResource("/style/style.css").toExternalForm());
+        towerChoice.getStylesheets().add(getClass().getResource("/style/style.css").toExternalForm());
         normalSpeedButton.getStyleClass().add("speed-button");
         doubleSpeedButton.getStyleClass().add("speed-button");
         quadroupleSpeedButton.getStyleClass().add("speed-button");
@@ -687,6 +688,18 @@ public class GameController {
         alert.setTitle("Cannot build tower");
         alert.setHeaderText(null);
         alert.setContentText("Not enough money!");
+
+        alert.initStyle(StageStyle.UNDECORATED);
+        DialogPane dP = alert.getDialogPane();
+        dP.getStylesheets().add(
+                getClass().getResource("/style/style.css").toExternalForm()
+        );
+        dP.getStyleClass().add("noMoneyAlert");
+
+        ImageView coined = new ImageView(coinIcon.getImage());
+        coined.setFitHeight(100);
+        coined.setFitWidth(100);
+        alert.setGraphic(coined);
 
         alert.showAndWait();
     }
