@@ -17,7 +17,8 @@ import java.io.IOException;
 
 public class SettingsController {
 
-    public Button saveButton;
+    public  Button saveButton;
+    public  Button loadGame;
     private GameApplication gameApp;
 
     @FXML
@@ -39,10 +40,14 @@ public class SettingsController {
                 Bindings.concat("Die Barden spielen: ", MusicManager.currentTrackTitleProperty()));
         boolean inStartMenu = gameApp != null && gameApp.isStartState();
         if (inStartMenu) {
+            saveButton.setVisible(false);
+            loadGame.setVisible(false);
             continueButton.setDisable(true);
             continueButton.setVisible(false);
             closeButton.setText("ZURÜCK ZUM MENÜ");
         } else {
+            saveButton.setVisible(true);
+            loadGame.setVisible(true);
             continueButton.setDisable(false);
             continueButton.setVisible(true);
             closeButton.setText("ZUM HAUPTMENÜ");

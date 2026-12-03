@@ -1086,6 +1086,13 @@ public class GameController {
             default -> tower1Img; // id 0
         };
 
+        Image projectTileImage = switch (id) {
+            case 1 -> projectileTower2Img;
+            case 2 -> projectileTower3Img;
+            case 3 -> projectileTower4Img;
+            default -> projectileTower1Img; // id 0
+        };
+
         Color towerColor = switch (id) {
             case 1 -> Color.BLUE;
             case 2 -> Color.RED;
@@ -1095,7 +1102,7 @@ public class GameController {
 
         if (selectedImage == null || spot == null) return;
 
-        Tower tower = new Tower(game, selectedImage, selectedImage, towerColor);
+        Tower tower = new Tower(game, selectedImage, projectTileImage, towerColor);
 
         tower.overwriteToType(id);
         tower.setDamage(dmg);
