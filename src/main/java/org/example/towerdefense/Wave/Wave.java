@@ -68,7 +68,7 @@ public class Wave {
                 this.enemyType = 2;
                 break;
             case "StrongEnemy": //stats for a strong enemy
-                this.health = 90;
+                this.health = 140;
                 this.speed = 50;
                 this.money = 50;
                 this.attack = 15;

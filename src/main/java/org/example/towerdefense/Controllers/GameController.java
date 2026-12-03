@@ -1,26 +1,19 @@
 package org.example.towerdefense.Controllers;
 
-import com.google.gson.Gson;
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
 import javafx.animation.FadeTransition;
 import javafx.animation.PauseTransition;
 import javafx.animation.SequentialTransition;
 import javafx.application.Platform;
-import javafx.beans.value.ChangeListener;
-import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.geometry.Point2D;
 import javafx.geometry.Pos;
 import javafx.scene.Cursor;
 import javafx.scene.control.*;
 import javafx.scene.image.*;
-import javafx.scene.effect.DropShadow;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.Group;
-import javafx.scene.shape.Ellipse;
 import javafx.scene.transform.Scale;
 import javafx.scene.layout.HBox;
 
@@ -69,9 +62,9 @@ public class GameController {
     private final Rectangle dragHighlight = new Rectangle(64, 64);
     private ImageView dragGhost;
     private GameApplication gameApp;
-    private Game game;
+    private final Game game;
     public Gameloop loop;
-    private WaveManager waveManager;
+    private final WaveManager waveManager;
     private boolean guiSetup = false;
     private boolean endOfGame = false;
     private boolean conclusion; // true = won | false = lost
@@ -79,37 +72,35 @@ public class GameController {
     private static GameController gameController;
 
     //**************
-    private HashSet<Enemy> enemyHashSet = new HashSet<>();
+    private final HashSet<Enemy> enemyHashSet = new HashSet<>();
     //**************
 
     // FX:
-    private ImageView backgroundimageView = new ImageView();
-    private final Image buildSpotImg =
-            new Image(getClass().getResourceAsStream("/images/buildspot_small.png"));
+    private final ImageView backgroundimageView = new ImageView();
 
     private final Image tower1Img =
-            new Image(getClass().getResourceAsStream("/images/towers/turm-lev1_small.png"));
+            new Image(Objects.requireNonNull(getClass().getResourceAsStream("/images/towers/turm-lev1_small.png")));
 
     private final Image tower2Img =
-            new Image(getClass().getResourceAsStream("/images/towers/turm-lev2_small.png"));
+            new Image(Objects.requireNonNull(getClass().getResourceAsStream("/images/towers/turm-lev2_small.png")));
 
     private final Image tower3Img =
-            new Image(getClass().getResourceAsStream("/images/towers/turm-lev3_small.png"));
+            new Image(Objects.requireNonNull(getClass().getResourceAsStream("/images/towers/turm-lev3_small.png")));
 
     private final Image tower4Img =
-            new Image(getClass().getResourceAsStream("/images/towers/turm-lev4_small.png"));
+            new Image(Objects.requireNonNull(getClass().getResourceAsStream("/images/towers/turm-lev4_small.png")));
 
     private final Image projectileTower1Img =
-            new Image(getClass().getResourceAsStream("/images/projectiles/projectile-tower1.png"));
+            new Image(Objects.requireNonNull(getClass().getResourceAsStream("/images/projectiles/projectile-tower1.png")));
 
     private final Image projectileTower2Img =
-            new Image(getClass().getResourceAsStream("/images/projectiles/projectile-tower2.png"));
+            new Image(Objects.requireNonNull(getClass().getResourceAsStream("/images/projectiles/projectile-tower2.png")));
 
     private final Image projectileTower3Img =
-            new Image(getClass().getResourceAsStream("/images/projectiles/projectile-tower3.png"));
+            new Image(Objects.requireNonNull(getClass().getResourceAsStream("/images/projectiles/projectile-tower3.png")));
 
     private final Image projectileTower4Img =
-            new Image(getClass().getResourceAsStream("/images/projectiles/projectile4.png"));
+            new Image(Objects.requireNonNull(getClass().getResourceAsStream("/images/projectiles/projectile4.png")));
 
 
     private final ContextMenu buildMenu = new ContextMenu();
@@ -126,60 +117,36 @@ public class GameController {
     private final Button doubleSpeedButton = new Button("2x");
     private final Button quadroupleSpeedButton = new Button("4x");
     private final Button nextWaveButton = new Button("Nächste Welle");
-    // bridge for the second level (2)
-    private final Rectangle bridge = new Rectangle();
+
     private final Label hp = new Label();
     private Boolean next = false;
     private final ImageView healthHeart =
-            new ImageView(new Image(getClass().getResourceAsStream("/images/hud/bright-red-pixel-heart-design-png.png")));
+            new ImageView(new Image(Objects.requireNonNull(getClass().getResourceAsStream("/images/hud/bright-red-pixel-heart-design-png.png"))));
     private final HBox healthDisplay = new HBox(8);
     private final Label money = new Label();
     private final ImageView coinIcon =
-            new ImageView(new Image(getClass().getResourceAsStream("/images/hud/coins.png")));
+            new ImageView(new Image(Objects.requireNonNull(getClass().getResourceAsStream("/images/hud/coins.png"))));
     private final HBox moneyDisplay = new HBox(8);
     private final HBox resourceBar = new HBox(18);
     private final HBox hBox = new HBox(6);
     private static String difficulty;
-    private List<Point2D> buildSpots;
+    private final List<Point2D> buildSpots;
 
     public Map<Point2D, Tower> getTowerMap() {
         return towerMap;
     }
 
-    public HashSet<Point2D> getUsedSpots() {
-        return usedSpots;
-    }
-
-    public void setUsedSpots(HashSet<Point2D> usedSpots) {
-        this.usedSpots = usedSpots;
-    }
-
-    private HashSet<Point2D> usedSpots = new HashSet<>();
-    private GamePath path;
+    private final HashSet<Point2D> usedSpots = new HashSet<>();
 
     // show tower stats on hover
     private final VBox hoverStatsBox = new VBox(3); // Abstand 3px
     private final Label hoverDamageLabel = new Label();
     private final Label hoverSpeedLabel = new Label();
 
-    public Map<Point2D, ImageView> getSpotImageMap() {
-        return spotImageMap;
-    }
 
-    public void setSpotImageMap(Map<Point2D, ImageView> spotImageMap) {
-        this.spotImageMap = spotImageMap;
-    }
 
-    public Map<Point2D, Rectangle> getSpotMap() {
-        return spotMap;
-    }
-
-    public void setSpotMap(Map<Point2D, Rectangle> spotMap) {
-        this.spotMap = spotMap;
-    }
-
-    private Map<Point2D, Rectangle> spotMap = new HashMap<>();
-    private Map<Point2D, ImageView> spotImageMap = new HashMap<>();
+    private final Map<Point2D, Rectangle> spotMap = new HashMap<>();
+    private final Map<Point2D, ImageView> spotImageMap = new HashMap<>();
 
     private Image sideImage;
 
@@ -191,7 +158,7 @@ public class GameController {
     public GameController(String difficulty) {
         loadStainImages();
         gameController = this;
-        root.getStylesheets().add(getClass().getResource("/style/style.css").toExternalForm());
+        root.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/style/style.css")).toExternalForm());
 
         GameController.difficulty = difficulty;
         // Alle Elemente des eigentlichen Spielfeldes werden gemeinsam skaliert.
@@ -207,7 +174,7 @@ public class GameController {
         sideImageView.setMouseTransparent(true);
 
         // Path
-        path = PathFactory.createPath(difficulty);
+        GamePath path = PathFactory.createPath(difficulty);
 
         // Spots where you can place Buildings
         buildSpots = BuildSpots.createBuildSpots(difficulty);
@@ -247,7 +214,7 @@ public class GameController {
         hoverStatsBox.setVisible(false);
         root.getChildren().add(hoverStatsBox);
 
-        towerChoice.setOnAction(e -> {
+        towerChoice.setOnAction(_ -> {
             String value = towerChoice.getValue();
             if (value == null || selectedSpot == null) return;
             String selected = value.split(" ")[0];
@@ -266,7 +233,7 @@ public class GameController {
             });
         });
 
-        aimChoice.setOnAction(e -> {
+        aimChoice.setOnAction(_ -> {
             if (selectedTower == null) return;
 
             String selected = aimChoice.getValue();
@@ -291,6 +258,7 @@ public class GameController {
             spot.setLayoutX(p.getX() - 32);
             spot.setLayoutY(p.getY() - 32);
 
+            Image buildSpotImg = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/images/buildspot_small.png")));
             ImageView spotImage = new ImageView(buildSpotImg);
             spotImage.setFitWidth(64);
             spotImage.setFitHeight(64);
@@ -359,7 +327,7 @@ public class GameController {
                     hoverStatsBox.setVisible(true);
 
                 }
-                spot.setOnMouseExited(c -> {
+                spot.setOnMouseExited(_ -> {
                     if (tower != null) {
                         tower.getRangeCircle().setVisible(false);
                         hoverStatsBox.setVisible(false);
@@ -393,7 +361,7 @@ public class GameController {
 
         // -------------------------------------------------
         // FXML \ Buttons \ onClicks
-        stopButton.setOnAction(e -> {
+        stopButton.setOnAction(_ -> {
             loop.pause();
             System.out.println("speed: " + loop.getSpeed());
             try {
@@ -404,20 +372,12 @@ public class GameController {
             }
         });
 
-        nextWaveButton.setOnAction(e -> {
-            waveManager.triggerNextWave();
-        });
+        nextWaveButton.setOnAction(_ -> waveManager.triggerNextWave());
 
         // speedButtons to change GameLoop-Speed
-        normalSpeedButton.setOnAction(e -> {
-            loop.setSpeed(1);
-        });
-        doubleSpeedButton.setOnAction(e -> {
-            loop.setSpeed(2);
-        });
-        quadroupleSpeedButton.setOnAction(e -> {
-            loop.setSpeed(4);
-        });
+        normalSpeedButton.setOnAction(_ -> loop.setSpeed(1));
+        doubleSpeedButton.setOnAction(_ -> loop.setSpeed(2));
+        quadroupleSpeedButton.setOnAction(_ -> loop.setSpeed(4));
         root.setOnMouseClicked(e -> {
             if (e.getTarget() instanceof javafx.scene.shape.Rectangle) return;
             upgradeHBox.setVisible(false);
@@ -425,12 +385,9 @@ public class GameController {
 
         // --------------------------------------------------
         // Layout
-        root.widthProperty().addListener(new ChangeListener<Number>() {
-            @Override
-            public void changed(ObservableValue<? extends Number> observableValue, Number number, Number t1) {
-                System.out.println("size changed");
-                guiSetup = false;
-            }
+        root.widthProperty().addListener((observableValue, number, t1) -> {
+            System.out.println("size changed");
+            guiSetup = false;
         });
 
 //        testing side image with a Picture
@@ -443,8 +400,8 @@ public class GameController {
         stopButton.getStyleClass().add("settings-game-button");
         aimChoice.getStyleClass().add("tower-choice-box");
         towerChoice.getStyleClass().add("tower-choice-box");
-        aimChoice.getStylesheets().add(getClass().getResource("/style/style.css").toExternalForm());
-        towerChoice.getStylesheets().add(getClass().getResource("/style/style.css").toExternalForm());
+        aimChoice.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/style/style.css")).toExternalForm());
+        towerChoice.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/style/style.css")).toExternalForm());
         normalSpeedButton.getStyleClass().add("speed-button");
         doubleSpeedButton.getStyleClass().add("speed-button");
         quadroupleSpeedButton.getStyleClass().add("speed-button");
@@ -632,11 +589,7 @@ public class GameController {
             }
         }
 
-        if((waveManager .groupEnemyCount() * 0.8) <= waveManager.waveEnemyCount()){
-            next=true;
-        }else {
-            next=false;
-        }
+        next= (waveManager.groupEnemyCount() * 0.8) <= waveManager.waveEnemyCount();
 
         enemyHashSet.removeIf(e -> {
             if (!game.getEnemies().contains(e)) {
@@ -692,7 +645,7 @@ public class GameController {
         alert.initStyle(StageStyle.UNDECORATED);
         DialogPane dP = alert.getDialogPane();
         dP.getStylesheets().add(
-                getClass().getResource("/style/style.css").toExternalForm()
+                Objects.requireNonNull(getClass().getResource("/style/style.css")).toExternalForm()
         );
         dP.getStyleClass().add("noMoneyAlert");
 
@@ -746,7 +699,6 @@ public class GameController {
         loop.resume();
     }
 
-    public double gameSpeed(){return loop.getSpeed();}
 
     public void restartLoop() {
         loop.stop();
@@ -953,7 +905,7 @@ public class GameController {
         };
         refreshLabels.run();
 
-        dmg.setOnAction(e -> {
+        dmg.setOnAction(_ -> {
             if (!pay(tower.getDamageCost())) {
                 return;
             }
@@ -963,18 +915,17 @@ public class GameController {
             upgradeHBox.setVisible(false);
         });
 
-        spd.setOnAction(e -> {
+        spd.setOnAction(_ -> {
             if (!pay(tower.getSpeedCost())) {
                 return;
             }
-            ;
             tower.upgradeSpeed();
             tower.raiseSpeedCost();
             SoundManager.play("upgrade");
             upgradeHBox.setVisible(false);
         });
 
-        rng.setOnAction(e -> {
+        rng.setOnAction(_ -> {
             if (!pay(tower.getRangeCost())) {
                 return;
             }
@@ -1073,7 +1024,7 @@ public class GameController {
         PauseTransition pause = new javafx.animation.PauseTransition(
                 javafx.util.Duration.seconds(1)
         );
-        pause.setOnFinished(e -> range.setVisible(false));
+        pause.setOnFinished(_ -> range.setVisible(false));
         pause.play();
 
 
@@ -1113,7 +1064,7 @@ public class GameController {
             default -> Color.GREEN;
         };
 
-        if (selectedImage == null || spot == null) return;
+        if (spot == null) return;
 
         Tower tower = new Tower(game, selectedImage, projectTileImage, towerColor);
 
@@ -1121,7 +1072,6 @@ public class GameController {
         tower.setDamage(dmg);
         tower.setRange(range);
         tower.setCooldown(speed);
-        System.out.println("Stats:" + dmg + range + speed);
         game.addTower(tower);
 
         ImageView view = tower.getView();
@@ -1175,7 +1125,7 @@ public class GameController {
 
     /**
      * Source: Stack Overflow
-     * https://stackoverflow.com/questions/16089304/javafx-imageview-without-any-smoothing
+     * <a href="https://stackoverflow.com/questions/16089304/javafx-imageview-without-any-smoothing">...</a>
      */
     private Image resampleToFill(Image input, double targetWidth, double targetHeight) {
 
@@ -1225,55 +1175,4 @@ public class GameController {
     public String getDifficulty() {
         return difficulty;
     }
-
-    /*
-    private void towerSelectionHBox(double x, double y, Tower tower) {
-        HBox.getChildren().clear();
-
-        Button dmg = new Button(upgradeOption("Damage +", tower.getUpgradeCost()));
-        Button spd = new Button(upgradeOption("Speed +", tower.getUpgradeCost()));
-        Button rng = new Button(upgradeOption("Range +", tower.getUpgradeCost()));
-
-        dmg.setOnAction(e -> {
-            tower.addUpgradeCost(25);
-            if (game.getMoney() < 50) {
-                showNoMoney();
-                return;
-            }
-            game.addMoney(-50);
-            tower.upgradeDamage();
-            upgradeHBox.setVisible(true);
-        });
-
-        spd.setOnAction(e -> {
-            tower.addUpgradeCost(25);
-            if (game.getMoney() < 75) {
-                showNoMoney();
-                return;
-            }
-            game.addMoney(-75);
-            tower.upgradeSpeed();
-            upgradeHBox.setVisible(false);
-        });
-
-        rng.setOnAction(e -> {
-            tower.addUpgradeCost(25);
-            if (game.getMoney() < 100) {
-                showNoMoney();
-                return;
-            }
-            game.addMoney(-100);
-            tower.upgradeRange();
-            tower.getRangeCircle().setRadius(tower.getRangeCircle().getRadius() + 10);
-            upgradeHBox.setVisible(false);
-        });
-
-        upgradeHBox.getChildren().addAll(dmg, spd, rng);
-        upgradeHBox.setLayoutX(x - 100);
-        upgradeHBox.setLayoutY(y);
-        upgradeHBox.toFront();
-        upgradeHBox.setVisible(true);
-    }
-
-     */
 }
