@@ -14,6 +14,7 @@ public class MusicManager {
     private static MediaPlayer currentPlayer;
     private static List<String> currentTracks;
     private static int currentIndex = 0;
+    private static double volume = 0.35;
 
     private static String currentContext = "";
     private static boolean musicEnabled = true;
@@ -80,6 +81,7 @@ public class MusicManager {
         Media media = new Media(MusicManager.class.getResource(track).toExternalForm());
         MediaPlayer player = new MediaPlayer(media);
         currentPlayer = player;
+        player.setVolume(volume);
         listenForMetadataTitle(media, player);
         player.setOnEndOfMedia(() -> {
             currentIndex = (currentIndex + 1) % currentTracks.size();
@@ -93,6 +95,7 @@ public class MusicManager {
         Media media = new Media(MusicManager.class.getResource(resourcePath).toExternalForm());
         MediaPlayer player = new MediaPlayer(media);
         currentPlayer = player;
+        player.setVolume(volume);
         listenForMetadataTitle(media, player);
         player.setCycleCount(MediaPlayer.INDEFINITE);
         player.play();
@@ -121,7 +124,8 @@ public class MusicManager {
         currentTrackTitle.set("Keine Musik");
     }
 
-    public static void setVolume(double volume) {
+    public static void setVolume(double v) {
+        volume = Math.max(0, Math.min(1, v));
         if (currentPlayer != null) {
             currentPlayer.setVolume(volume);
         }

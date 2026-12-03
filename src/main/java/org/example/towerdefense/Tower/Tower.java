@@ -1,6 +1,6 @@
 package org.example.towerdefense.Tower;
 
-import com.google.gson.Gson;
+import com.google.gson.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.Color;
@@ -9,9 +9,10 @@ import org.example.towerdefense.Game;
 import org.example.towerdefense.Model.TowerConfig;
 import org.example.towerdefense.Model.TowerData;
 
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Tower {
     private int damage = 5;
@@ -44,6 +45,32 @@ public class Tower {
         rangeCircle.setMouseTransparent(true);
 
         shooter = createShooter(damage, range, cooldown, projectileImage);
+    }
+
+    public static List<String> loadTowerOptions() {
+        try (InputStream in = Tower.class.getResourceAsStream("/json/towers_conf.json")) {
+            if (in == null) {
+                throw new IllegalStateException("/json/towers_conf.json not found");
+            }
+            JsonArray towers = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8))
+                    .getAsJsonObject()
+                    .getAsJsonArray("towers");
+
+            List<String> options = new ArrayList<>();
+            for (JsonElement element : towers) {
+                JsonObject tower = element.getAsJsonObject();
+                int id = tower.get("id").getAsInt();
+                int cost = tower.get("buildCost").getAsInt();
+                options.add(towerOption("Tower" + (id + 1), cost));
+            }
+            return options;
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    private static String towerOption(String name, int cost) {
+        return name + " (" + cost + ")";
     }
 
 

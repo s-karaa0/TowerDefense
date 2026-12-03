@@ -9,6 +9,7 @@ import javafx.stage.Stage;
 import org.example.towerdefense.GameApplication;
 import org.example.towerdefense.MusicManager;
 import org.example.towerdefense.SaveState;
+import org.example.towerdefense.SoundManager;
 import org.example.towerdefense.Wave.WaveManager;
 
 import java.io.FileNotFoundException;
@@ -27,6 +28,8 @@ public class SettingsController {
     private Button musicButton;
     @FXML
     private Label currentTrackLabel;
+    @FXML
+    private Button effectsButton;
 
     SaveState state = SaveState.getInstance();
 
@@ -45,6 +48,16 @@ public class SettingsController {
             closeButton.setText("ZUM HAUPTMENÜ");
         }
         updateMusicButton();
+        updateEffectsButton();
+    }
+
+    public void onEffectsButtonClicked(ActionEvent actionEvent) {
+        SoundManager.setEnabled(!SoundManager.isEnabled());
+        updateEffectsButton();
+    }
+
+    private void updateEffectsButton() {
+        effectsButton.setText(SoundManager.isEnabled() ? "EFFEKTE: AN" : "EFFEKTE: AUS");
     }
 
     public void onMusicButtonClicked(ActionEvent actionEvent) {
