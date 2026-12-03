@@ -659,7 +659,7 @@ public class GameController {
 
 
         if (((waveManager.getEndOfAllWaves() && enemyHashSet.isEmpty()) || game.getHp() <= 0) && !endOfGame) {
-            if (waveManager.getEndOfAllWaves()) {
+            if (waveManager.getEndOfAllWaves() ) {
                 conclusion = true; // is a win
             } else if (game.getHp() <= 0) {
                 conclusion = false; // is a loss

@@ -3,36 +3,36 @@
     {
       "id" : 0,
       "damage" : 10,
-      "range" : 150,
+      "range" : 130,
       "cooldown" : 2.0,
-      "buildCost" : 150,
+      "buildCost" : 180,
       "upgradeCost" : 25,
       "aim" : "erster"
     },
     {
       "id" : 1,
-      "damage" : 20,
+      "damage" : 25,
       "range" : 150,
       "cooldown" : 1.0,
-      "buildCost" : 350,
+      "buildCost" : 250,
       "upgradeCost" : 25,
       "aim" : "erster"
     },
     {
       "id" : 2,
       "damage" : 40,
-      "range" : 250,
+      "range" : 150,
       "cooldown" : 1.0,
-      "buildCost" : 600,
+      "buildCost" : 330,
       "upgradeCost" : 25,
       "aim" : "erster"
     },
     {
       "id" : 3,
       "damage" : 70,
-      "range" : 280,
+      "range" : 200,
       "cooldown" : 1.0,
-      "buildCost" : 100,
+      "buildCost" : 500,
       "upgradeCost" : 25,
       "aim" : "erster"
     }

@@ -100,6 +100,12 @@ public class Tower {
             this.buildCost = confData.getBuildCost();
             this.upgradeCost = confData.getUpgradeCost();
 
+            // sync shooter and range circle with the config values
+            shooter.setDamage(damage);
+            shooter.setRange(range);
+            shooter.setAttackCooldown(cooldown);
+            rangeCircle.setRadius(range);
+
             System.out.println(this + " | configured with id " + id);
         } catch (IOException e) {
             throw new RuntimeException(e);

@@ -2,7 +2,6 @@ package org.example.towerdefense.Wave;
 
 import javafx.animation.PauseTransition;
 import javafx.geometry.Point2D;
-import javafx.scene.effect.ColorAdjust;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
@@ -11,7 +10,7 @@ import org.example.towerdefense.Path.GamePath;
 import org.example.towerdefense.SoundManager;
 
 public class Enemy {
-    private float health;
+    private int health;
     private float speed;
     private int moneyDropped;
     private int attackOutput;
@@ -36,7 +35,7 @@ public class Enemy {
     public int getMoneyDropped() {
         return moneyDropped;
     }
-    public void setHealth(float health) {
+    public void setHealth(int health) {
         this.health = health;
     }
     public void setSpeed(float speed) {
@@ -79,7 +78,7 @@ public class Enemy {
 
     public void destroy(AnchorPane root) {root.getChildren().remove(view);}
 
-    public void damageTaken(float damage){
+    public void takeDamage(float damage){
         health -= damage;
         if (health <= 0){
             lifeStatus = false;
@@ -104,7 +103,7 @@ public class Enemy {
         hitFlash.playFromStart();
     }
 
-    public Enemy(float health, float speed, int moneyDropped,
+    public Enemy(int health, float speed, int moneyDropped,
                  int attackOutput, int id, int groupID,
                  int waveID) {
         this.health = health;

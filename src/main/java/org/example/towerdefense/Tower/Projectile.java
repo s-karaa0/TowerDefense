@@ -46,7 +46,7 @@ public class Projectile {
         double distanceSquared = dx * dx + dy * dy;
 
         if (distanceSquared < (speed * dt + 5) * (speed * dt + 5)) {
-            target.damageTaken((float) damage);
+            target.takeDamage((int) damage);
             active = false;
             return;
         }
