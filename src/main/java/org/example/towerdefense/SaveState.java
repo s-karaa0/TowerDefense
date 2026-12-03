@@ -15,8 +15,11 @@ public class SaveState implements Serializable {
     // loaded class are compatible.
     private static final long serialVersionUID = 1L;
     private static SaveState saveState;
+    private static boolean wrongDiff;
+    private static boolean emptyFile;
 
-    private SaveState() {}
+    private SaveState() {
+    }
 
     public static SaveState getInstance() {
         if (saveState == null) {
@@ -80,14 +83,27 @@ public class SaveState implements Serializable {
 
         // Deserialization
         try {
+            setWrongDiff(false);
+            setEmptyFile(false);
             FileInputStream fileInputStream = new FileInputStream(file);
+            BufferedReader br = new BufferedReader(new FileReader(file));
+            if (br.readLine() == null) {
+                setEmptyFile(true);
+                System.out.println("Savefile is empty!");
+                br.close();
+                return;
+            }
+            br.close();
+
             ObjectInputStream in = new ObjectInputStream(fileInputStream);
             String currentSavedDiff = in.readObject().toString();
 
-            if(!currentSavedDiff.equals(gameController.getDifficulty())){
+            if (!currentSavedDiff.equals(gameController.getDifficulty())) {
 
                 in.close();
                 fileInputStream.close();
+
+                setWrongDiff(true);
 
                 System.out.println("Wrong difficulty");
                 return;
@@ -113,7 +129,6 @@ public class SaveState implements Serializable {
 
                 gameController.spawnLoadedTower(point2D, id, dmg, range, speed);
             }
-
 
 
             in.close();
@@ -157,5 +172,21 @@ public class SaveState implements Serializable {
             savedTowers.add(data);
         }
         return savedTowers;
+    }
+
+    public static boolean isWrongDiff() {
+        return wrongDiff;
+    }
+
+    public static void setWrongDiff(boolean wrongDiff) {
+        SaveState.wrongDiff = wrongDiff;
+    }
+
+    public static boolean isEmptyFile() {
+        return emptyFile;
+    }
+
+    public static void setEmptyFile(boolean emptyFile) {
+        SaveState.emptyFile = emptyFile;
     }
 }
