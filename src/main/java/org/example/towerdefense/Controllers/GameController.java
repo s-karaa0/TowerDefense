@@ -211,7 +211,7 @@ public class GameController {
         buildSpots = BuildSpots.createBuildSpots(difficulty);
         List<String> towerOptions = new ArrayList<>();
         for (int i = 0; i < SHOP_TOWERS.length; i++) {
-            towerOptions.add(towerOption(SHOP_TOWERS[i], SHOP_COSTS[i]));
+            towerChoice.setItems(FXCollections.observableArrayList(towerOptions));;
         }
         towerChoice.setItems(FXCollections.observableArrayList(towerOptions));
 
