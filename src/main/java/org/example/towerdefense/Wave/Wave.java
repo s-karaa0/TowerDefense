@@ -50,7 +50,7 @@ public class Wave {
             case "NormalEnemy": //Stats for a normal enemy
                 this.health = 15;
                 this.speed = 60;
-                this.money = 10;
+                this.money = 20;
                 this.attack = 3;
                 this.image = new Image(Objects.requireNonNull(WaveManager.class
                                 .getResource("/images/Enemies/red_enemy.png"))
@@ -59,9 +59,9 @@ public class Wave {
                 break;
             case "FastEnemy":   //stats for a fast enemy
                 this.health = 25;
-                this.speed = 110;
+                this.speed = 100;
                 this.attack = 5;
-                this.money = 15;
+                this.money = 30;
                 this.image = new Image(Objects.requireNonNull(WaveManager.class
                                 .getResource("/images/Enemies/ice_enemy.png"))
                         .toExternalForm());
@@ -70,7 +70,7 @@ public class Wave {
             case "StrongEnemy": //stats for a strong enemy
                 this.health = 140;
                 this.speed = 50;
-                this.money = 25;
+                this.money = 40;
                 this.attack = 15;
                 this.image = new Image(Objects.requireNonNull(WaveManager.class
                                 .getResource("/images/Enemies/magma_enemy.png"))
