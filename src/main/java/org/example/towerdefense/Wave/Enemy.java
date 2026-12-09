@@ -14,7 +14,7 @@ public class Enemy {
     private float speed;
     private int moneyDropped;
     private int attackOutput;
-    private int id = 0;
+    private int id;
     private int waveID;
     private int groupID;
     private boolean lifeStatus = true;
@@ -35,9 +35,7 @@ public class Enemy {
     public int getMoneyDropped() {
         return moneyDropped;
     }
-    public void setHealth(int health) {
-        this.health = health;
-    }
+
     public void setSpeed(float speed) {
         this.speed = speed;
     }
@@ -78,7 +76,7 @@ public class Enemy {
 
     public void destroy(AnchorPane root) {root.getChildren().remove(view);}
 
-    public void takeDamage(float damage){
+    public void takeDamage(int damage){
         health -= damage;
         if (health <= 0){
             lifeStatus = false;

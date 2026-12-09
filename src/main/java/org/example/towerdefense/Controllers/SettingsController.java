@@ -12,7 +12,6 @@ import org.example.towerdefense.SaveState;
 import org.example.towerdefense.SoundManager;
 import org.example.towerdefense.Wave.WaveManager;
 
-import java.io.FileNotFoundException;
 import java.io.IOException;
 
 public class SettingsController {
@@ -87,7 +86,7 @@ public class SettingsController {
             throw new IllegalStateException("GameApplication is not set");
         }
         if (!gameApp.isStartState()) {
-            gameApp.switchScene("/start-game-view.fxml", "start");
+            gameApp.switchScene("/fxml/start-game-view.fxml", "start");
         }
         closeSettingsWindow();
     }

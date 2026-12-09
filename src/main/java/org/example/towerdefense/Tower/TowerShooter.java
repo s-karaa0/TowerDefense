@@ -11,7 +11,7 @@ import java.util.List;
 public class TowerShooter {
     private final Game game;
     private final ImageView towerView;
-    private double damage;
+    private int damage;
     private Tower tower;
 
     private Enemy target;
@@ -21,7 +21,7 @@ public class TowerShooter {
     private double projectileSpeed;
     private final Image projectileImage;
 
-    public TowerShooter(Game game, ImageView towerView, double damage, Tower tower, double attackCooldown, double range, double projectileSpeed, Image projectileImage) {
+    public TowerShooter(Game game, ImageView towerView, int damage, Tower tower, double attackCooldown, double range, double projectileSpeed, Image projectileImage) {
         this.game = game;
         this.towerView = towerView;
         this.damage = damage;

@@ -155,10 +155,6 @@ public class Tower {
         return buildCost;
     }
 
-    public int getUpgradeCost() {
-        return upgradeCost;
-    }
-
     public void addUpgradeCost(int upgradeCost) {
         upgradeCost = upgradeCost + 25;
         this.upgradeCost = upgradeCost;

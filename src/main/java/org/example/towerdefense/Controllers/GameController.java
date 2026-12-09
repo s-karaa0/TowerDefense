@@ -366,7 +366,7 @@ public class GameController {
             System.out.println("speed: " + loop.getSpeed());
             try {
 
-                gameApp.switchScene("/settings-view.fxml", "settings");
+                gameApp.switchScene("/fxml/settings-view.fxml", "settings");
             } catch (IOException ex) {
                 throw new RuntimeException(ex);
             }
@@ -632,7 +632,7 @@ public class GameController {
         gameApp.setConclusion(conclusion);
         stopLoop();
         SoundManager.play(conclusion ? "win" : "lose");
-        gameApp.switchScene("/conclusion-view.fxml", "conclusion");
+        gameApp.switchScene("/fxml/conclusion-view.fxml", "conclusion");
     }
 
     private void showNoMoney() {

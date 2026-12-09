@@ -18,13 +18,8 @@ public class WaveManager {
     private boolean endOfAllWaves = false;
 
     private static final List <Image> BossEnemy = new ArrayList<>();
-    private int bossindex = 0;
 
     private static WaveManager waveManager;
-
-    private WaveManager(){
-        waveManager = this;
-    }
 
 
 
@@ -68,67 +63,7 @@ public class WaveManager {
             }
         }
     }
-/**
-    public void update(double dt) {
-        if (!endOfAllWaves) {
-            for (int i = 0; i < activeWaves.size(); i++) {
-                Wave wave = activeWaves.get(i);
-                List<Enemy> enemyList = game.getEnemies();
 
-                wave.setSpawnTimer(wave.getSpawnTimer() + dt);
-                // -> quasi: spawnTimer += dt;
-                // spawning enemies in game
-                if ((wave.getSpawnTimer() >= wave.getSpawnInterval()
-                        && wave.getSpawned() < wave.getEnemyCount())) {
-                    wave.setSpawnTimer(wave.getSpawnTimer() - wave.getSpawnInterval());
-                    Enemy enemy = new Enemy(
-                            wave.getHealth(),
-                            wave.getSpeed(),
-                            wave.getMoney(),
-                            wave.getAttack(),
-                            getEnemyId(),
-                            group,
-                            wave.getWaveID()
-                    );
-                    enemy.setEnemyType(wave.getEnemyType());
-
-                    enemy.setImageView(wave.getImage());
-                    enemy.getView().setLayoutX(-100);
-                    enemy.getView().setLayoutY(-100);
-
-                    game.addEnemy(enemy);
-                    enemy.getView().setLayoutX(0);
-                    enemy.getView().setLayoutY(0);
-                    wave.setSpawned(wave.getSpawned() + 1);
-                }
-
-                // iterates all existing enemies, and if those enemies are dead, gives the info to the wave
-                for (Enemy e : enemyList) {
-                    if (e.getWaveID() == wave.getWaveID() && !e.getLifeStatus()) {
-                        wave.setActiveEnemies(wave.getActiveEnemies() - 1);
-                    }
-                }
-                // if the wave now has no enemies left, sets end of wave
-                if (wave.getActiveEnemies() == 0) {
-                    wave.setFinished(true);
-                }
-
-                if (wave.getSpawned() >= wave.getEnemyCount() && wave.isFinished()) {
-                    activeWaves.remove(wave);
-
-                    System.out.println("end of " + wave.getWaveID() + "th wave");
-                    System.out.println("---*---");
-                    System.out.println(" ");
-                    System.out.println(" ");
-                }
-
-                if (activeWaves.isEmpty()) {
-                    startNextWave();
-                }
-            }
-        }
-    }
- **/
 
 public void update(double dt) {
     if (endOfAllWaves) return;
@@ -211,12 +146,10 @@ public void update(double dt) {
     }
 
     public int groupEnemyCount() {
-        Wave wave = null;
         int groupEnemyCount = 0;
-        for(int i=0; i<activeWaves.size(); i++){
-            wave = activeWaves.get(i);
-            if (wave.getGroup() == group){
-                for (int j = 0; j < wave.getEnemyCount(); j++){
+        for (Wave activeWave : activeWaves) {
+            if (activeWave.getGroup() == group) {
+                for (int j = 0; j < activeWave.getEnemyCount(); j++) {
                     groupEnemyCount++;
                 }
             }
