@@ -821,7 +821,16 @@ public class GameController {
 
         Image[] images = {tower1Img, tower2Img, tower3Img, tower4Img};
         for (int i = 0; i < SHOP_TOWERS.length; i++) {
-            shopBox.getChildren().add(createShopTile(i, images[i]));
+            VBox tile = new VBox(4);
+            tile.setAlignment(Pos.CENTER);
+
+            ImageView icon = createShopTile(i, images[i]);
+
+            Label price = new Label(SHOP_COSTS[i] + " Coins");
+            price.getStyleClass().add("shop-price");
+
+            tile.getChildren().addAll(icon, price);
+            shopBox.getChildren().add(tile);
         }
 
         dragHighlight.setFill(Color.TRANSPARENT);
@@ -832,9 +841,10 @@ public class GameController {
 
     private ImageView createShopTile(int index, Image image) {
         ImageView icon = new ImageView(image);
-        // bei false würd aussehen wie ingame aber sieht so stark vergrößert so besser aus
+
+        // bei false würde es aussehen wie ingame, aber so stark vergrößert sieht es besser aus
         icon.setPreserveRatio(true);
-        //icon.setEffect(new DropShadow(8, Color.BLACK));
+        // icon.setEffect(new DropShadow(8, Color.BLACK));
         icon.setCursor(Cursor.OPEN_HAND);
 
         icon.setOnMousePressed(e -> {
@@ -846,6 +856,7 @@ public class GameController {
         });
 
         shopTiles.add(icon);
+
         return icon;
     }
 
