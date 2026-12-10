@@ -46,9 +46,9 @@
     <wave id="6">
         <group>3</group>
         <waveID>6</waveID>
-        <enemyCount>20</enemyCount>
+        <enemyCount>15</enemyCount>
         <spawnInterval>0.5</spawnInterval>
-        <type>NormalEnemy</type>
+        <type>FastEnemy</type>
     </wave>
 
     <wave id="7">
@@ -82,6 +82,15 @@
         <enemyCount>20</enemyCount>
         <spawnInterval>1</spawnInterval>
         <type>FastEnemy</type>
+    </wave>
+
+    <wave id="11">
+        <group>6</group>
+        <waveID>11</waveID>
+        <enemyCount>2</enemyCount>
+        <spawnInterval>2</spawnInterval>
+        <type>BossEnemy</type>
+        <bossType>slime</bossType>
     </wave>
 
 </waves>
