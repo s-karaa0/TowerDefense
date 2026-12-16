@@ -15,7 +15,7 @@ public class WaveLoader {
 
         try {
 
-            InputStream is = WaveLoader.class.getResourceAsStream("/waves.xml");
+            InputStream is = WaveLoader.class.getResourceAsStream("/fxml/waves.xml");
 
             if (is == null) {
                 System.out.println("waves.xml not found!");

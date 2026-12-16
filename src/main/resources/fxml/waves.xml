@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<waves>
+
+    <wave id="1">
+        <group>1</group>
+        <waveID>1</waveID>
+        <enemyCount>5</enemyCount>
+        <spawnInterval>2</spawnInterval>
+        <type>NormalEnemy</type>
+    </wave>
+
+    <wave id="2">
+        <group>2</group>
+        <waveID>2</waveID>
+        <enemyCount>10</enemyCount>
+        <spawnInterval>1</spawnInterval>
+        <type>FastEnemy</type>
+    </wave>
+
+    <wave id="3">
+        <group>2</group>
+        <waveID>3</waveID>
+        <enemyCount>5</enemyCount>
+        <spawnInterval>2</spawnInterval>
+        <type>StrongEnemy</type>
+    </wave>
+
+    <wave id="4">
+        <group>2</group>
+        <waveID>4</waveID>
+        <enemyCount>8</enemyCount>
+        <spawnInterval>1</spawnInterval>
+        <type>FastEnemy</type>
+    </wave>
+
+    // that is a boss wave
+    <wave id="5">
+        <group>3</group>
+        <waveID>5</waveID>
+        <enemyCount>1</enemyCount>
+        <spawnInterval>1</spawnInterval>
+        <type>BossEnemy</type>
+        <bossType>kiwi</bossType>
+    </wave>
+
+    <wave id="6">
+        <group>3</group>
+        <waveID>6</waveID>
+        <enemyCount>15</enemyCount>
+        <spawnInterval>0.5</spawnInterval>
+        <type>FastEnemy</type>
+    </wave>
+
+    <wave id="7">
+        <group>4</group>
+        <waveID>7</waveID>
+        <enemyCount>4</enemyCount>
+        <spawnInterval>0.2</spawnInterval>
+        <type>BossEnemy</type>
+        <bossType>snow</bossType>
+    </wave>
+
+    <wave id="8">
+        <group>4</group>
+        <waveID>8</waveID>
+        <enemyCount>10</enemyCount>
+        <spawnInterval>1</spawnInterval>
+        <type>FastEnemy</type>
+    </wave>
+
+    <wave id="9">
+        <group>5</group>
+        <waveID>9</waveID>
+        <enemyCount>25</enemyCount>
+        <spawnInterval>0.5</spawnInterval>
+        <type>StrongEnemy</type>
+    </wave>
+
+    <wave id="10">
+        <group>5</group>
+        <waveID>10</waveID>
+        <enemyCount>20</enemyCount>
+        <spawnInterval>1</spawnInterval>
+        <type>FastEnemy</type>
+    </wave>
+
+    <wave id="11">
+        <group>6</group>
+        <waveID>11</waveID>
+        <enemyCount>2</enemyCount>
+        <spawnInterval>2</spawnInterval>
+        <type>BossEnemy</type>
+        <bossType>slime</bossType>
+    </wave>
+
+</waves>

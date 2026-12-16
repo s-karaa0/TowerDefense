@@ -48,7 +48,7 @@ public class StartController {
     }
 
     public void onSettingsButtonClicked(ActionEvent actionEvent) throws IOException {
-        gameApp.switchScene("/settings-view.fxml", "settings");
+        gameApp.switchScene("/fxml/settings-view.fxml", "settings");
     }
 
 }

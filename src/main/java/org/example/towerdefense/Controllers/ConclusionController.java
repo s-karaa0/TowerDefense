@@ -51,7 +51,7 @@ public class ConclusionController {
     }
 
     public void onExitClicked(ActionEvent actionEvent) throws IOException {
-        gameApp.switchScene("/start-game-view.fxml", "start");
+        gameApp.switchScene("/fxml/start-game-view.fxml", "start");
         Stage stage = (Stage) homeButton.getScene().getWindow();
         stage.close();
     }

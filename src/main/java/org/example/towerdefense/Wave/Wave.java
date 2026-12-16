@@ -13,10 +13,10 @@ public class Wave {
     private final double spawnInterval;
 
     // these are the stats based on the enemy type
-    private final float health;
+    private final int health;
     private final float speed;
     private final int money;
-    private final float attack;
+    private final int attack;
 
     // is the wave completely gone?
     private boolean isFinished = false;
@@ -48,44 +48,44 @@ public class Wave {
 
         switch (type) {
             case "NormalEnemy": //Stats for a normal enemy
-                this.health = 10;
-                this.speed = 65;
-                this.money = 10;
-                this.attack = 2;
+                this.health = 15;
+                this.speed = 60;
+                this.money = 20;
+                this.attack = 3;
                 this.image = new Image(Objects.requireNonNull(WaveManager.class
                                 .getResource("/images/Enemies/red_enemy.png"))
                         .toExternalForm());
                 this.enemyType = 1;
                 break;
             case "FastEnemy":   //stats for a fast enemy
-                this.health = 20;
-                this.speed = 90;
-                this.attack = 3;
-                this.money = 15;
+                this.health = 25;
+                this.speed = 100;
+                this.attack = 5;
+                this.money = 30;
                 this.image = new Image(Objects.requireNonNull(WaveManager.class
                                 .getResource("/images/Enemies/ice_enemy.png"))
                         .toExternalForm());
                 this.enemyType = 2;
                 break;
             case "StrongEnemy": //stats for a strong enemy
-                this.health = 50;
-                this.speed = 65;
-                this.attack = 10;
-                this.money = 15;
+                this.health = 140;
+                this.speed = 50;
+                this.money = 40;
+                this.attack = 15;
                 this.image = new Image(Objects.requireNonNull(WaveManager.class
-                                .getResource("/images/Enemies/enemy-lev4_small.png"))
+                                .getResource("/images/Enemies/magma_enemy.png"))
                         .toExternalForm());
                 this.enemyType = 3;
                 break;
             case "BossEnemy":   //stats for a boss enemy
                 switch (bosstype) { // there are multiple types of bosses
                     case "kiwi":
-                        this.health = 850;
+                        this.health = 800;
                         this.speed = 25;
                         this.attack = 50;
-                        this.money = 250;
+                        this.money = 200;
                         this.image = new Image(Objects.requireNonNull(WaveManager.class
-                                        .getResource("/images/bosses/kiwi-boss.png"))
+                                        .getResource("/images/bosses/kiwi_boss.png"))
                                 .toExternalForm());
                         this.enemyType = 4;
                         break;
@@ -94,26 +94,26 @@ public class Wave {
                         this.health = 1000;
                         this.speed = 30;
                         this.attack = 50;
-                        this.money = 400;
+                        this.money = 300;
                         this.image = new Image(Objects.requireNonNull(WaveManager.class
-                                        .getResource("/images/bosses/snow-boss.png"))
+                                        .getResource("/images/bosses/snow_boss.png"))
                                 .toExternalForm());
                         this.enemyType = 5;
                         break;
 
                     case "slime":
-                        this.health = 1000;
+                        this.health = 1600;
                         this.speed = 50;
                         this.attack = 50;
-                        this.money = 400;
+                        this.money = 300;
                         this.image = new Image(Objects.requireNonNull(WaveManager.class
-                                        .getResource("/images/bosses/slime-boss.png"))
+                                        .getResource("/images/bosses/slime_boss.png"))
                                 .toExternalForm());
                         this.enemyType = 6;
                         break;
 
                     default:
-                        this.health = 600;
+                        this.health = 40;
                         this.speed = 50;
                         this.attack = 30;
                         this.money = 50;
@@ -139,12 +139,12 @@ public class Wave {
     // for the amount of enemys that are going to get spawned
     public int getEnemyCount() { return enemyCount; }
     public double getSpawnInterval() { return spawnInterval; }
-    public float getHealth() { return health; }
+    public int getHealth() { return health; }
     public float getSpeed() { return speed; }
 
     public int getMoney() { return money; }
     // how much damage you get when he goes past the finish
-    public float getAttack() { return attack; }
+    public int getAttack() { return attack; }
     public void setSpawned(int spawned) {this.spawned = spawned;}
     public void setSpawnTimer(double spawnTimer) {this.spawnTimer = spawnTimer;}
     public double getSpawnTimer() {return spawnTimer;}

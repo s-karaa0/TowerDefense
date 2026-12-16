@@ -65,7 +65,7 @@
             });
 
             System.out.println("-----------------");
-            switchScene("/start-game-view.fxml", "start");
+            switchScene("/fxml/start-game-view.fxml", "start");
 
             stage.setHeight(bounds.getHeight());
             stage.setWidth(bounds.getWidth());
@@ -121,7 +121,7 @@
                         scene.setOnKeyPressed(event -> {
                             if (event.getCode() == javafx.scene.input.KeyCode.ESCAPE) {
                                 try {
-                                    switchScene("/settings-view.fxml", "settings"); // Make sure your path matches your FXML file name
+                                    switchScene("/fxml/settings-view.fxml", "settings"); // Make sure your path matches your FXML file name
                                 } catch (IOException e) {
                                     e.printStackTrace();
                                 }
@@ -197,7 +197,7 @@
                                 if (event.getCode() == javafx.scene.input.KeyCode.ESCAPE) {
                                     try {
                                         stopGame();
-                                        switchScene("/settings-view.fxml", "settings"); // Adjust path if needed
+                                        switchScene("/fxml/settings-view.fxml", "settings"); // Adjust path if needed
                                     } catch (IOException e) {
                                         e.printStackTrace();
                                     }

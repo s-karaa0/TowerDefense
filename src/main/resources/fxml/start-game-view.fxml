@@ -9,7 +9,7 @@
 
 <AnchorPane prefHeight="600.0" prefWidth="900.0"
             styleClass="start-screen"
-            stylesheets="@style/style.css"
+            stylesheets="@../style/style.css"
             xmlns="http://javafx.com/javafx/23.0.1"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="org.example.towerdefense.Controllers.StartController">

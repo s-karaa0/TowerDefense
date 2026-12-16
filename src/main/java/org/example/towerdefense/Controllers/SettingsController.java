@@ -12,12 +12,14 @@ import org.example.towerdefense.SaveState;
 import org.example.towerdefense.SoundManager;
 import org.example.towerdefense.Wave.WaveManager;
 
-import java.io.FileNotFoundException;
 import java.io.IOException;
 
 public class SettingsController {
 
     public Button saveButton;
+    public Button loadGame;
+    public Label errorMessage;
+    public Label emptyFile;
     private GameApplication gameApp;
 
     @FXML
@@ -39,10 +41,18 @@ public class SettingsController {
                 Bindings.concat("Die Barden spielen: ", MusicManager.currentTrackTitleProperty()));
         boolean inStartMenu = gameApp != null && gameApp.isStartState();
         if (inStartMenu) {
+            emptyFile.setVisible(false);
+            saveButton.setVisible(false);
+            loadGame.setVisible(false);
             continueButton.setDisable(true);
             continueButton.setVisible(false);
+            errorMessage.setVisible(false);
             closeButton.setText("ZURÜCK ZUM MENÜ");
         } else {
+            emptyFile.setVisible(false);
+            errorMessage.setVisible(false);
+            saveButton.setVisible(true);
+            loadGame.setVisible(true);
             continueButton.setDisable(false);
             continueButton.setVisible(true);
             closeButton.setText("ZUM HAUPTMENÜ");
@@ -76,7 +86,7 @@ public class SettingsController {
             throw new IllegalStateException("GameApplication is not set");
         }
         if (!gameApp.isStartState()) {
-            gameApp.switchScene("/start-game-view.fxml", "start");
+            gameApp.switchScene("/fxml/start-game-view.fxml", "start");
         }
         closeSettingsWindow();
     }
@@ -99,13 +109,21 @@ public class SettingsController {
     }
 
     public void onLoadClick(ActionEvent actionEvent) throws IOException {
-        SaveState.getInstance().loadState(WaveManager.getInstance(),GameController.getInstance());
+        SaveState.getInstance().loadState(WaveManager.getInstance(), GameController.getInstance());
 
+        if (SaveState.isEmptyFile()) {
+            emptyFile.setVisible(true);
+            return;
+        }
+
+        if (SaveState.isWrongDiff()) {
+            errorMessage.setVisible(true);
+        } else {
+            gameApp.switchScene("game", "game");
+            gameApp.resumeGame();
+            closeSettingsWindow();
+        }
         // switch back to the game scene after loading
 
-        //@ToDO Error Meldung, wenn savestate.txt leer ist
-        gameApp.switchScene("game", "game");
-        gameApp.resumeGame();
-        closeSettingsWindow();
     }
 }

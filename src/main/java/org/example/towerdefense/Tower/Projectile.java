@@ -9,11 +9,11 @@ public class Projectile {
     private double speed;
     private Enemy target;
     private boolean active = true;
-    private final double damage ;
+    private final int damage ;
 
     private final ImageView view;
 
-    public Projectile(double x, double y, double speed, Enemy target, double damage, Image image) {
+    public Projectile(double x, double y, double speed, Enemy target, int damage, Image image) {
         this.x = x;
         this.y = y;
         this.speed = speed;
@@ -46,7 +46,7 @@ public class Projectile {
         double distanceSquared = dx * dx + dy * dy;
 
         if (distanceSquared < (speed * dt + 5) * (speed * dt + 5)) {
-            target.damageTaken((float) damage);
+            target.takeDamage((int) damage);
             active = false;
             return;
         }
