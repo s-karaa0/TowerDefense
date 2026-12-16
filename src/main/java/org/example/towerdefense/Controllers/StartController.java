@@ -12,13 +12,13 @@ public class StartController {
     @FXML
     public ChoiceBox<String> fieldChoiceBox;
     public String difficulty;
-    public GameApplication gameApp;
+    public  GameApplication gameApp;
 
     public void onCloseButtonClicked(ActionEvent actionEvent) {
         Platform.exit();
     }
 
-    public enum Difficulty {
+    //public enum Difficulty {
     /*public enum Difficulty {
         EASY, MEDIUM, HARD
     }*/
@@ -28,8 +28,8 @@ public class StartController {
     }
 
     public void initialize() {
-        fieldChoiceBox.getItems().addAll("easy", "normal", "hard");
-        fieldChoiceBox.setValue("easy");
+        //fieldChoiceBox.getItems().addAll("easy", "normal", "hard");
+        //fieldChoiceBox.setValue("easy");
     }
 
     public void choiceBoxClicked(ActionEvent actionEvent) {
