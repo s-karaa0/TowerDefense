@@ -12,6 +12,7 @@
     import javafx.stage.Modality;
     import javafx.stage.Screen;
     import javafx.stage.Stage;
+    import org.example.towerdefense.Controllers.*;
     import javafx.stage.StageStyle;
     import org.example.towerdefense.Controllers.ConclusionController;
     import org.example.towerdefense.Controllers.GameController;
@@ -21,7 +22,7 @@
     import java.io.IOException;
     import java.util.ArrayList;
     import java.util.List;
-
+    
     public class GameApplication extends Application {
         private static Stage stage;
         private static boolean isRunning = false;
@@ -34,7 +35,8 @@
         public enum SceneState {
             start,
             game,
-            conclusion
+            conclusion,
+            map
         }
     
         public SceneState getCurrentState() {
@@ -61,14 +63,14 @@
                     });
                 }
             });
-    
+
             System.out.println("-----------------");
             switchScene("/start-game-view.fxml", "start");
 
             stage.setHeight(bounds.getHeight());
             stage.setWidth(bounds.getWidth());
             stage.initStyle(StageStyle.UNDECORATED);
-    
+
             stage.setTitle("Tower Defense");
             stage.show();
         }
@@ -95,7 +97,7 @@
                                 resumeGame();
                             }
                         });
-    
+
                         settingsStage.setTitle("Settings");
                         settingsStage.initStyle(StageStyle.UNDECORATED);
                         settingsStage.centerOnScreen();
@@ -125,7 +127,7 @@
                                 }
                             }
                         });
-    
+
                         currentState = SceneState.start;
                         MusicManager.playQueue(new ArrayList<>(List.of(
                                 "/music/menu2.mp3",
@@ -187,6 +189,7 @@
 
                             Scene scene = new Scene(root);
                             stage.setScene(scene);
+                            stage.centerOnScreen();
                             stage.setTitle("Tower Defense Game");
                             controller.startLoop();
 
@@ -199,7 +202,7 @@
                                         e.printStackTrace();
                                     }
                                 }
-                                
+
                             });
 
                             scene.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
@@ -214,8 +217,6 @@
 
                             setGameController(controller);
                         }
-
-
     
                         currentState = SceneState.game;
                         break;
@@ -246,7 +247,28 @@
                         currentState = SceneState.conclusion;
                         break;
                     }
-    
+                    case "map": {
+
+
+                        Stage mapStage = new Stage();
+                        mapStage.initOwner(stage);
+                        mapStage.initModality(Modality.WINDOW_MODAL);
+
+
+                        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(fxml));
+                        Parent root = fxmlLoader.load();
+
+                        Scene mapScene = new Scene(root);
+                        mapStage.setScene(mapScene);
+                        MapController mapController = fxmlLoader.getController();
+                        mapController.setApplication(this);
+                        mapStage.centerOnScreen();
+                        mapStage.show();
+                        isRunning = false;
+
+                        currentState = SceneState.map;
+                        break;
+                    }
                 }
     
             } catch (IOException e) {
@@ -289,7 +311,7 @@
         public double getGameSpeed(){
             return gameController.loop.getSpeed();
         }
-    
+
         public void resumeGame() {
             if (gameController != null) {
                 gameController.resumeLoop();
@@ -314,4 +336,5 @@
         public boolean getConclusion() {
             return conclusion;
         }
+    
     }

@@ -19,8 +19,9 @@ public class StartController {
     }
 
     public enum Difficulty {
+    /*public enum Difficulty {
         EASY, MEDIUM, HARD
-    }
+    }*/
 
     public void getApplication(GameApplication gameApp) {
         this.gameApp = gameApp;
@@ -32,17 +33,18 @@ public class StartController {
     }
 
     public void choiceBoxClicked(ActionEvent actionEvent) {
-        if (gameApp != null) {
+       /* if (gameApp != null) {
             difficulty = fieldChoiceBox.getValue();
             gameApp.setDifficulty(difficulty);
-        }
+        }*/
     }
 
     public void onStartButtonClicked(ActionEvent actionEvent) throws IOException {
-        difficulty = fieldChoiceBox.getValue();
-        gameApp.setDifficulty(difficulty);
-
-        gameApp.switchScene("game", "game");
+        //difficulty = fieldChoiceBox.getValue();
+        //gameApp.setDifficulty(difficulty);
+        gameApp.switchScene("/maps-view.fxml", "map");
+        //System.out.println(difficulty);
+        //gameApp.switchScene("game", "game");
     }
 
     public void onSettingsButtonClicked(ActionEvent actionEvent) throws IOException {
